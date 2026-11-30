@@ -50,7 +50,7 @@ import Logo from '@/components/shared/Logo';
 import FaqAccordion from '@/components/shared/FaqAccordion';
 import { SectionIntro, AccentTitle } from '@/components/shared/SectionIntro';
 import { Reveal, Stagger, StaggerItem, HeroIn, EASE } from '@/components/motion';
-import { CAT5_CMA_URL, CAT5_CONTACT, UAE_CMA_LICENSE_LOOKUP } from '@/config/regions';
+import { CAT5_CMA_URL, CAT5_CONTACT, CAT5_PDF_PATHS, UAE_CMA_LICENSE_LOOKUP } from '@/config/regions';
 import { cat5Href } from './cat5Links';
 import EnquiryForm from './EnquiryForm';
 import Cat5CookieConsent from './Cat5CookieConsent';
@@ -1036,7 +1036,7 @@ function LegalFooter() {
         <h2 className="heading-label mt-10 flex items-center gap-2">
           <Info className="size-4" aria-hidden /> {t('footer.title')}
         </h2>
-        <div className="mt-4 max-w-5xl space-y-3 text-[13px] leading-relaxed text-white/60">
+        <div className="mt-4 w-full space-y-3 text-[13px] leading-relaxed text-white/60">
           {(t.raw('footer.paragraphs') ?? [t('footer.text')]).map((para) => (
             <p key={para.slice(0, 48)}>{para}</p>
           ))}
@@ -1074,7 +1074,7 @@ function LegalFooter() {
             </p>
           ) : null}
         </div>
-        <p className="mt-5 max-w-5xl rounded-2xl border border-gold/25 bg-gold/[0.06] px-5 py-4 text-[13px] leading-relaxed text-white/70">
+        <div className="mt-5 w-full rounded-2xl border border-gold/25 bg-gold/[0.06] px-5 py-4 text-[13px] leading-relaxed text-white/70">
           {t.has('footer.riskLabel') ? (
             <>
               <span className="font-semibold text-gold-200">{t('footer.riskLabel')} </span>
@@ -1083,7 +1083,21 @@ function LegalFooter() {
           ) : (
             t('footer.risk')
           )}
-        </p>
+          {t.has('footer.riskAcknowledgementLink') ? (
+            <p className="mt-3 border-t border-gold/20 pt-3">
+              {t('footer.riskAcknowledgementPrefix')}
+              <a
+                href={CAT5_PDF_PATHS.riskAcknowledgement}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-gold-200 underline underline-offset-4 hover:text-white"
+              >
+                {t('footer.riskAcknowledgementLink')}
+              </a>
+              .
+            </p>
+          ) : null}
+        </div>
         <p className="mt-10 border-t border-white/10 pt-6 text-sm text-white/50">{t('footer.copyright')}</p>
       </div>
     </footer>

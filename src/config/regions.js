@@ -113,7 +113,8 @@ export const CAT5_PDF_PATHS = {
   legalDocuments: '/CMA.pdf',
   termsOfBusiness: '/Terms-of-Business.pdf',
   termsOfUse: '/en-ae/documents/GTCFX-Website-Terms-of-Use.pdf',
-  privacyPolicy: '/en-ae/documents/Privacy-Policy.pdf'
+  privacyPolicy: '/en-ae/documents/Privacy-Policy.pdf',
+  riskAcknowledgement: '/en-ae/documents/Risk-Warning-Notice.pdf'
 };
 
 /**
@@ -123,6 +124,7 @@ export const CAT5_PDF_PATHS = {
 export const CAT5_DOCS = [
   { key: 'termsOfUse', file: CAT5_PDF_PATHS.termsOfUse },
   { key: 'clientAgreement', file: '/en-ae/documents/GTCFX_Client_Agreement_CAT5_Bilingual_EN-AR.pdf' },
+  { key: 'riskAcknowledgement', file: CAT5_PDF_PATHS.riskAcknowledgement },
   { key: 'complaints', file: '/en-ae/documents/Complaint-Handling-Policy.pdf' },
   { key: 'cookies', file: '/en-ae/documents/Cookie-Policy.pdf' }
 ];

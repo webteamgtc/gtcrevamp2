@@ -182,6 +182,8 @@
       "verifyLink": "here",
       "riskLabel": "Risk Warning:",
       "risk": "Trading in OTC derivatives, including contracts for difference (CFDs) and foreign exchange, involves a high level of risk and may not be suitable for all investors. Leveraged products can result in losses that exceed your initial deposit. Before making any financial decision, review the relevant product documentation and, where necessary, seek independent professional advice. The information on this website does not constitute investment advice.",
+      "riskAcknowledgementPrefix": "For reference, see our ",
+      "riskAcknowledgementLink": "Risk Acknowledgement",
       "links": {
         "legalDocuments": "Legal Documents",
         "termsOfBusiness": "Terms of Business",
@@ -445,6 +447,10 @@
         "termsOfUse": {
           "title": "Website Terms of Use",
           "hint": "The terms that apply when you use the GTCFX Securities Brokers L.L.C. website"
+        },
+        "riskAcknowledgement": {
+          "title": "Risk Acknowledgement",
+          "hint": "Risk warning notice and acknowledgement relating to OTC derivatives and leveraged products"
         }
       }
     },

@@ -7,7 +7,7 @@
  */
 import { useTranslations } from 'next-intl';
 import { motion } from 'motion/react';
-import { Cookie, Download, ExternalLink, FileText, Globe, Handshake, Lock, MessageSquareWarning, ShieldCheck } from 'lucide-react';
+import { Cookie, Download, ExternalLink, FileText, Globe, Handshake, Lock, MessageSquareWarning, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { AccentTitle } from '@/components/shared/SectionIntro';
 import { HeroIn, Reveal, Stagger, StaggerItem } from '@/components/motion';
 import { CAT5_CMA_URL, CAT5_DOCS, CAT5_PDF_PATHS } from '@/config/regions';
@@ -44,7 +44,7 @@ const btn = {
   outline: 'inline-flex h-10 items-center gap-2 rounded-full border border-brand/20 bg-white px-4 text-sm font-semibold text-brand transition-colors hover:bg-brand-50'
 };
 
-const DOC_ICONS = { termsOfUse: Globe, clientAgreement: Handshake, complaints: MessageSquareWarning, cookies: Cookie };
+const DOC_ICONS = { termsOfUse: Globe, clientAgreement: Handshake, riskAcknowledgement: ShieldAlert, complaints: MessageSquareWarning, cookies: Cookie };
 
 /** View (new tab) + Download for a PDF card */
 function PdfLinks({ file, t, dark }) {

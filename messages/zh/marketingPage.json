@@ -185,6 +185,8 @@
       "verifyLink": "此处",
       "riskLabel": "风险提示：",
       "risk": "场外衍生品交易（包括差价合约CFD及外汇）具有较高风险，可能不适合所有投资者。杠杆产品可能导致亏损超过您的初始入金。作出任何金融决定前，请阅读相关产品文件，并在必要时寻求独立专业意见。本网站信息不构成投资建议。",
+      "riskAcknowledgementPrefix": "请参阅我们的",
+      "riskAcknowledgementLink": "风险确认书",
       "links": {
         "privacy": "隐私政策",
         "cookies": "Cookie政策",
