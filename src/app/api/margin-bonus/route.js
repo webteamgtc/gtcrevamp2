@@ -6,6 +6,9 @@ import { businessEmailRejectReason } from '@/lib/emailValidation';
 
 export const runtime = 'nodejs';
 
+/** Promotion retired — page redirects to /trading; API returns 410. */
+const retired = () => NextResponse.json({ ok: false, error: 'retired' }, { status: 410 });
+
 /**
  * Margin Bonus sign-up (form on /trading/margin-bonus). Also mounted at /api/trading/margin-bonus.
  *
@@ -124,6 +127,7 @@ async function sendZapier(d) {
 }
 
 export async function GET(request) {
+  if (process.env.MARGIN_BONUS_ENABLED !== 'true') return retired();
   const email = str(new URL(request.url).searchParams.get('email'), 160);
   if (!EMAIL_RE.test(email)) return NextResponse.json({ registered: false }, { status: 400 });
   try {
@@ -136,6 +140,7 @@ export async function GET(request) {
 }
 
 export async function POST(request) {
+  if (process.env.MARGIN_BONUS_ENABLED !== 'true') return retired();
   let body;
   try {
     body = await request.json();

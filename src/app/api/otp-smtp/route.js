@@ -19,8 +19,13 @@ export async function POST(req) {
     const check = validateBusinessEmail(normalizedEmail);
     if (!check.valid) return NextResponse.json({ success: false, reason: check.reason, message: 'Invalid email address' }, { status: 400 });
 
-    if (purpose === 'margin_bonus' && (await marginBonusEmailExists(normalizedEmail))) {
-      return NextResponse.json({ success: false, reason: 'alreadyApplied', message: 'Already applied with this e-mail' }, { status: 409 });
+    if (purpose === 'margin_bonus') {
+      if (process.env.MARGIN_BONUS_ENABLED !== 'true') {
+        return NextResponse.json({ success: false, reason: 'retired', message: 'This offer is no longer available' }, { status: 410 });
+      }
+      if (await marginBonusEmailExists(normalizedEmail)) {
+        return NextResponse.json({ success: false, reason: 'alreadyApplied', message: 'Already applied with this e-mail' }, { status: 409 });
+      }
     }
 
     const otp = createOtp(normalizedEmail);

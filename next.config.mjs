@@ -37,6 +37,10 @@ const nextConfig = {
             { source: '/markets/crypto-cfds', destination: '/markets', permanent: true },
             { source: '/markets/crypto-cfds/:path*', destination: '/markets', permanent: true }
           ];
+          const marginBonusRetired = [
+            { source: '/:locale/trading/margin-bonus', destination: '/:locale/trading', permanent: true },
+            { source: '/trading/margin-bonus', destination: '/en-intl/trading', permanent: true }
+          ];
           const marketPathFixes = [
             { source: '/:locale/markets/economic-calendar', destination: '/:locale/gtc-news/economic-calendar', permanent: true },
             { source: '/markets/economic-calendar', destination: '/en-intl/gtc-news/economic-calendar', permanent: true },
@@ -44,7 +48,14 @@ const nextConfig = {
             { source: '/:locale/markets/commodities', destination: '/:locale/markets/energy', permanent: true },
             { source: '/markets/commodities', destination: '/en-intl/markets/energy', permanent: true }
           ];
-          return [...typoFixes, ...cryptoCfdsRetired, ...marketPathFixes, ...legacyPathRedirects(), ...legacyBlogRedirects()];
+          return [
+            ...typoFixes,
+            ...cryptoCfdsRetired,
+            ...marginBonusRetired,
+            ...marketPathFixes,
+            ...legacyPathRedirects(),
+            ...legacyBlogRedirects()
+          ];
         },
         // per-locale sitemaps listed in /sitemap.xml (src/lib/sitemap.js)
         async rewrites() {

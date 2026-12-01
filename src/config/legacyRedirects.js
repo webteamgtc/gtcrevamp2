@@ -36,7 +36,7 @@ const LEGACY_REDIRECTS = [
   // Trading (flat -> /trading/*)
   ['/delete', '/trading/delete'],
   ['/open-account', '/live-account-application'],
-  ['/margin-bonus', '/trading/margin-bonus'],
+  ['/margin-bonus', '/trading'],
   ['/deposit', '/trading/deposit'],
   ['/account-types', '/trading/account-types'],
   ['/mt4-platform', '/trading/mt4-platform'],

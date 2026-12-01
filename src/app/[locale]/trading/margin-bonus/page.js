@@ -1,18 +1,12 @@
-import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { pageMetadata } from '@/lib/seo';
-import MarginBonusPage from './components/MarginBonusPage';
+import { redirect } from 'next/navigation';
 
-const NS = 'marginBonusPage';
-const PATH = '/trading/margin-bonus';
-
-export async function generateMetadata({ params }) {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: `${NS}.meta` });
-  return pageMetadata({ locale, path: PATH, title: t('title'), description: t('description') });
-}
-
+/** Retired: Margin Bonus promotion — redirect to Trading hub. */
 export default async function Page({ params }) {
   const { locale } = await params;
-  setRequestLocale(locale);
-  return <MarginBonusPage />;
+  redirect(`/${locale}/trading`);
+}
+
+/** No indexable metadata; route redirects before render. */
+export async function generateMetadata() {
+  return { robots: { index: false, follow: false } };
 }
