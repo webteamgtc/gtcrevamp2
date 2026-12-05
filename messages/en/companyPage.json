@@ -22,7 +22,7 @@
       "entities": {
         "uae": {
           "name": "UAE - CMA - CAT 1",
-          "text": "GTC Financial Consultancy L.L.C. is licensed by the UAE Capital Market Authority (CMA) under Category 1 (Dealing in securities), Licence No. 20200000512, to act as a trading broker in international markets and as a trading broker of OTC derivatives and currencies in the spot market."
+          "text": "GTCFX Securities Brokers L.L.C. is licensed by the UAE Capital Market Authority (CMA) under Category 1 (Dealing in securities), Licence No. 20200000512, to act as a trading broker in international markets and as a trading broker of OTC derivatives and currencies in the spot market."
         },
         "australia": {
           "name": "Australia",
@@ -633,7 +633,7 @@
         {
           "id": "uae",
           "code": "AE",
-          "name": "GTC Financial Consultancy L.L.C.",
+          "name": "GTCFX Securities Brokers L.L.C.",
           "place": "United Arab Emirates · Dubai",
           "rows": [
             {
@@ -1016,7 +1016,7 @@
           "code": "AE",
           "country": "UAE",
           "city": "Dubai",
-          "name": "GTC Financial Consultancy L.L.C.",
+          "name": "GTCFX Securities Brokers L.L.C.",
           "short": "CMA",
           "number": "20200000512",
           "rows": [

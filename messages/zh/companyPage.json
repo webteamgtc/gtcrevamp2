@@ -22,7 +22,7 @@
       "entities": {
         "uae": {
           "name": "阿联酋 - CMA - 第一类",
-          "text": "GTC Financial Consultancy L.L.C.获阿联酋资本市场管理局（CMA）第一类（证券交易）牌照，牌照编号20200000512，获准作为国际市场交易经纪商，以及场外衍生品和即期货币市场交易经纪商开展业务。"
+          "text": "GTCFX Securities Brokers L.L.C.获阿联酋资本市场管理局（CMA）第一类（证券交易）牌照，牌照编号20200000512，获准作为国际市场交易经纪商，以及场外衍生品和即期货币市场交易经纪商开展业务。"
         },
         "australia": {
           "name": "澳大利亚",
@@ -632,7 +632,7 @@
         {
           "id": "uae",
           "code": "AE",
-          "name": "GTC Financial Consultancy L.L.C.",
+          "name": "GTCFX Securities Brokers L.L.C.",
           "place": "阿联酋 · 迪拜",
           "rows": [
             {
@@ -1011,7 +1011,7 @@
           "code": "AE",
           "country": "阿联酋",
           "city": "迪拜",
-          "name": "GTC Financial Consultancy L.L.C.",
+          "name": "GTCFX Securities Brokers L.L.C.",
           "short": "CMA",
           "number": "20200000512",
           "rows": [
