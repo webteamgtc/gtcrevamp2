@@ -72,7 +72,7 @@ async function lookupIp(ip) {
   try {
     const res = await fetch(token ? `https://ipinfo.io/${ip}?token=${token}` : `https://ipinfo.io/${ip}/json`, {
       headers: { Accept: 'application/json' },
-      signal: AbortSignal.timeout(4000)
+      signal: AbortSignal.timeout(2000)
     });
     const country = res.ok ? valid((await res.json())?.country) : '';
     if (country) {
@@ -106,6 +106,8 @@ async function countryOf(request) {
   const waf = getProxyVisitor(request);
   if (waf) {
     if (waf.country) return { country: waf.country };
+    const cachedWaf = valid(request.cookies.get(GEO_COUNTRY_COOKIE)?.value);
+    if (cachedWaf) return { country: cachedWaf };
     const looked = waf.ip ? await lookupIp(waf.ip) : '';
     if (looked) return { country: looked, lookedUp: true };
     return { country: cookieCountry(request) };
@@ -113,6 +115,8 @@ async function countryOf(request) {
 
   const fromHeader = valid(getCountryFromHeaders(request));
   if (fromHeader) return { country: fromHeader };
+  const cached = valid(request.cookies.get(GEO_COUNTRY_COOKIE)?.value);
+  if (cached) return { country: cached };
   const looked = await lookupIp(getClientIp(request));
   if (looked) return { country: looked, lookedUp: true };
   return { country: cookieCountry(request) };

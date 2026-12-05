@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import Header from '@/components/shared/Header';
 import Footer from '@/components/shared/Footer';
 import Toaster from '@/components/shared/Toaster';
@@ -7,13 +8,13 @@ import { HeadingStyle } from '@/components/shared/blocks';
 import { ScrollProgress } from '@/components/motion';
 import { Hero } from './Hero';
 import { Features } from './Features';
-import { Markets } from './Markets';
-import { Stats } from './Stats';
-import { Platforms } from './Platforms';
-import { Accounts } from './Accounts';
-import { Leaders } from './Leaders';
-import { Faq } from './Faq';
-import { Register } from './Register';
+
+const Markets = dynamic(() => import('./Markets').then((m) => ({ default: m.Markets })));
+const Platforms = dynamic(() => import('./Platforms').then((m) => ({ default: m.Platforms })));
+const Accounts = dynamic(() => import('./Accounts').then((m) => ({ default: m.Accounts })));
+const Leaders = dynamic(() => import('./Leaders').then((m) => ({ default: m.Leaders })));
+const Faq = dynamic(() => import('./Faq').then((m) => ({ default: m.Faq })));
+const Register = dynamic(() => import('./Register').then((m) => ({ default: m.Register })));
 
 export default function HomePage() {
   return (

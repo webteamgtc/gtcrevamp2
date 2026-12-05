@@ -15,7 +15,16 @@ export default function ConsentScripts() {
 
   useEffect(() => {
     const decide = () => setAllowed(isCat5Visitor() ? (getConsent() ?? { analytics: false, advertising: false }) : { analytics: true, advertising: true });
-    decide();
+    const run = () => decide();
+    if (typeof requestIdleCallback === 'function') {
+      const id = requestIdleCallback(run, { timeout: 2500 });
+      window.addEventListener(CONSENT_EVENT, decide);
+      return () => {
+        cancelIdleCallback(id);
+        window.removeEventListener(CONSENT_EVENT, decide);
+      };
+    }
+    run();
     window.addEventListener(CONSENT_EVENT, decide);
     return () => window.removeEventListener(CONSENT_EVENT, decide);
   }, []);

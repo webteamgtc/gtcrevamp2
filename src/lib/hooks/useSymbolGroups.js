@@ -26,8 +26,18 @@ export function toTickerItem(item) {
  * Returns { groups: [{ key, type, items: [{ s, n, d, label }] }], loading, error }.
  * `items` arrays keep a stable reference, so they can be passed straight to `useLiveRows`.
  */
+/** Defer symbol API work until after first paint / idle (hero can use static quotes first). */
+function whenReady(run) {
+  if (typeof requestIdleCallback === "function") {
+    const id = requestIdleCallback(() => run(), { timeout: 1200 });
+    return () => cancelIdleCallback(id);
+  }
+  const t = setTimeout(run, 120);
+  return () => clearTimeout(t);
+}
+
 export function useSymbolGroups(perType = 4) {
-  const [state, setState] = useState({ groups: [], loading: true, error: null });
+  const [state, setState] = useState({ groups: [], loading: false, error: null });
 
   useEffect(() => {
     let cancelled = false;
@@ -51,9 +61,10 @@ export function useSymbolGroups(perType = 4) {
       }
     }
 
-    load();
+    const cancelReady = whenReady(load);
     return () => {
       cancelled = true;
+      cancelReady();
     };
   }, [perType]);
 
