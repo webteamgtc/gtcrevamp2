@@ -5,8 +5,8 @@
  *
  *  - plays once per browser session, never for visitors who turn off animations (decided before paint by
  *    the inline script in introScript.js → <html data-intro="play|skip">)
- *  - the page loads underneath the whole time; ~1.3 s (longer only while the page is still loading,
- *    never more than 2.4 s); a CSS fallback removes it even if scripts fail (globals.css → #gtc-intro)
+ *  - the page loads underneath the whole time; ~1.4 s minimum (longer while the page is still loading,
+ *    never more than 3.8 s); a CSS fallback removes it even if scripts fail (globals.css → #gtc-intro)
  *  - fires `gtc:intro-leave` as it starts fading (the region popups open then, underneath it, so the intro
  *    dissolves straight into the popup) and `gtc:intro-done` once it is gone (geo/geoClient.js)
  */
@@ -15,8 +15,9 @@ import { useTranslations } from 'next-intl';
 import { motion } from 'motion/react';
 import { logoSrc } from '@/components/shared/Logo';
 
-const MIN_MS = 1300;
-const MAX_MS = 2400;
+const MIN_MS = 1400;
+/** Cap wait while homepage JS hydrates; avoids revealing a blank hero on slow connections. */
+const MAX_MS = 3800;
 const EASE = [0.22, 1, 0.36, 1];
 
 function leaving() {

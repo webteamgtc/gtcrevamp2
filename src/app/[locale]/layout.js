@@ -43,6 +43,7 @@ export default async function LocaleLayout({ children, schema, params }) {
   return (
     <html lang={hreflangOf(locale)} dir={getDir(locale)} suppressHydrationWarning>
       <head>
+        {/* before first paint: once-per-session intro + cookie-banner visibility (introScript.js) */}
         <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
         {/* page structured data (JSON-LD) from the @schema slot — see ./@schema/routes.js */}
         {schema}
